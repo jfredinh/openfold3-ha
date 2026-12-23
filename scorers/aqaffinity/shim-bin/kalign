@@ -1,0 +1,15 @@
+#!/bin/sh
+# `kalign` as openfold3 0.3.x expects to find it on PATH.
+#
+# This is a two-file shim on purpose. The Python body needs the `kalign-python`
+# wheel, which lives only in the AQAffinity virtualenv, so it cannot run under
+# `#!/usr/bin/env python3`. The previous version solved that with an absolute
+# interpreter path baked into the shebang -- which pointed into a different
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+python="$here/../.venv/bin/python"
+if [ ! -x "$python" ]; then
+    echo "kalign shim: no interpreter at $python -- run scorers/aqaffinity/setup.sh" >&2
+    exit 127
+fi
+exec "$python" "$here/kalign_shim.py" "$@"

@@ -1,0 +1,27 @@
+[project]
+name = "openfold3-fewer-denoising-steps"
+version = "0.1.0"
+description = "How few denoising steps OpenFold3 needs to rank a congeneric ligand series"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openfold3==0.5.1",
+    "torch==2.8.0",
+    "numpy",
+    "pandas",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+    "rdkit",
+    "biotite>=1.6",
+]
+
+[tool.uv]
+# torch from the cu128 index: the wheels bundle cudnn/cublas/nccl, so the only
+# host dependency is the NVIDIA driver's libcuda.so.1 (wired up in flake.nix).
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

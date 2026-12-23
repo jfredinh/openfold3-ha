@@ -1,0 +1,4 @@
+target,residues,sequence_hash,openfold3_depth,openfold3_hash,boltz2_depth,boltz2_hash,same_evidence
+tyk2,288,61e19842e6556046,7736,e267802265d2fcec,7736,e267802265d2fcec,True
+ptp1b,297,e950d160c0ee8a9c,10566,001ae7f0494fc533,10566,001ae7f0494fc533,True
+mcl1,150,26fd16fcdc7a43fa,1696,8c93bc6f0cbf072a,1696,8c93bc6f0cbf072a,True

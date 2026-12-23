@@ -1,0 +1,36 @@
+# Three seeds at 15 steps, to measure the head's seed-to-seed spread.
+#
+# Why this matters: AQAffinity scores ONE pose per ligand, chosen by
+# argmax(ipTM) over the diffusion samples. Changing which samples get drawn
+# therefore changes the scored pose. A single-ligand control run moved one
+# tyk2 ligand's affinity by 0.56 on a series whose full range is ~1.4, so the
+# matrix's AQAffinity row -- which is one seed -- needs a spread, not just a
+# reproducibility check.
+
+# AQAffinity / openfold3 0.3.1 -- the 15-step arm.
+#
+# The only intended difference from steps200.yaml is no_full_rollout_steps.
+# Diff the two before trusting a result from them; a stray key here is
+# indistinguishable from a finding.
+
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+experiment_settings:
+  seeds: [1, 2, 3]
+  use_msa_server: false
+data_module_args:
+  num_workers: 0
+model_update:
+  presets:
+    - predict
+    - pae_enabled
+  custom:
+    architecture:
+      shared:
+        diffusion:
+          no_full_rollout_steps: 15
+    settings:
+      memory:
+        eval:
+          use_deepspeed_evo_attention: false

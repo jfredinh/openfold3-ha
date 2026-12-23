@@ -1,0 +1,40 @@
+# 15 steps, seed 2 ONLY, written to its own output directory.
+#
+# Separate single-seed runs, not one run with seeds: [1, 2, 3]. AQAffinity's
+# stage 2 keys its argmax(ipTM) pocket selection on query_key alone
+# (run.py:287), while the seed is a separate field on the same record -- so a
+# multi-seed run collapses across seeds and returns ONE best-of-all-seeds value
+# per ligand rather than one per seed. We tried it and got 16 head values from
+# 240 structures, scattered across whichever seed happened to score highest.
+# That is fine as an ensembling strategy and useless for measuring spread.
+# Counted on runs/steps15_seeds3_tyk2: 48 (ligand, seed) directories and 240
+# stage-1 CIFs, but only 80 stage-3 pocket CIFs and 16 head values -- stage 3
+# ran once per ligand, not once per (ligand, seed).
+
+# AQAffinity / openfold3 0.3.1 -- the 15-step arm.
+#
+# The only intended difference from steps200.yaml is no_full_rollout_steps.
+# Diff the two before trusting a result from them; a stray key here is
+# indistinguishable from a finding.
+
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+experiment_settings:
+  seeds: [2]
+  use_msa_server: false
+data_module_args:
+  num_workers: 0
+model_update:
+  presets:
+    - predict
+    - pae_enabled
+  custom:
+    architecture:
+      shared:
+        diffusion:
+          no_full_rollout_steps: 15
+    settings:
+      memory:
+        eval:
+          use_deepspeed_evo_attention: false

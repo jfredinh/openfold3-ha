@@ -1,0 +1,59 @@
+__pycache__/
+.nix-cache/
+/data
+
+# One virtualenv per scorer (see scorers/README.md)
+/.venv
+/scorers/*/.venv
+
+# Fetched by scorers/aqaffinity/setup.sh
+/scorers/aqaffinity/aq_repo
+/scorers/aqaffinity/weights-p1
+/scorers/aqaffinity/of3cache-p1
+
+# Run outputs, logs, generated queries
+/scorers/*/runs
+/scorers/*/logs
+/scorers/aqaffinity/queries
+
+# Predictions are tens of GB. Only the tables and figures below are committed.
+results/*
+!results/dataset.csv
+!results/matrix.csv
+!results/msa_fingerprints.csv
+!results/per_ligand.csv
+!results/rankers.csv
+!results/rankers.png
+!results/schedule_compare.png
+!results/steps_vs_quality.png
+!results/steps_vs_quality_all.csv
+!results/steps_vs_quality_all.png
+!results/summary.csv
+!results/step_cost.csv
+!results/step_cost_fit.csv
+!results/step_cost.png
+!results/throughput.csv
+!results/throughput.png
+!results/throughput_*.csv
+!results/trajectory_*.gif
+!results/trajectory_convergence_*.csv
+
+# A file inside an ignored directory cannot be re-included, so each results
+# subdirectory is un-ignored and then re-ignored by content.
+!results/tyk2/
+!results/ptp1b/
+!results/mcl1/
+results/tyk2/*
+results/ptp1b/*
+results/mcl1/*
+!results/*/pose_rmsd.csv
+
+!results/aqaffinity/
+results/aqaffinity/*
+!results/aqaffinity/affinity.csv
+
+!results/boltz2/
+results/boltz2/*
+!results/boltz2/scores.csv
+!results/boltz2/stability_affinity_pred_value*.csv
+!results/boltz2/summary.csv

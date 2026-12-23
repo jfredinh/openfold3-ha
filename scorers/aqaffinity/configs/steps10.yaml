@@ -1,0 +1,30 @@
+# AQAffinity / openfold3 0.3.1 -- the 10-step arm, past the cliff.
+#
+# OpenFold3 ipTM and Boltz-2 both have a 10-step point; without one here the
+# AQAffinity curve stops exactly where the interesting thing happens.
+#
+# The only intended difference from steps200.yaml is no_full_rollout_steps.
+# Diff the two before trusting a result from them; a stray key here is
+# indistinguishable from a finding.
+
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+experiment_settings:
+  seeds: [1]
+  use_msa_server: false
+data_module_args:
+  num_workers: 0
+model_update:
+  presets:
+    - predict
+    - pae_enabled
+  custom:
+    architecture:
+      shared:
+        diffusion:
+          no_full_rollout_steps: 10
+    settings:
+      memory:
+        eval:
+          use_deepspeed_evo_attention: false

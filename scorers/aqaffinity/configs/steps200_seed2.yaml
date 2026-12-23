@@ -1,0 +1,38 @@
+# AQAffinity / openfold3 0.3.1 -- the 200-step reference arm, seed 2 ONLY.
+#
+# A separate single-seed run, not one run with seeds: [1, 2, 3]. AQAffinity's
+# stage 2 keys its argmax(ipTM) pocket selection on query_key alone
+# (aq_repo/src/aqaffinity/run.py:287) while the seed is a separate field on the
+# same record (modules/utils.py:59), so a multi-seed run collapses across seeds
+# and returns ONE best-of-all-seeds value per ligand rather than one per seed.
+#
+# Why this arm exists: the 15-step arm has three seeds. Averaging three seeds
+# removes sampling noise and raises the correlation, so comparing a 3-seed
+# 15-step arm against a 1-seed 200-step arm measures the seed count, not the
+# step count. Either match down (analysis/matrix.py intersects the seeds every
+# arm has) or match up, which is this.
+#
+#
+# The model_update block is here only to switch off DeepSpeed Evo Attention in
+# OpenFold3's trunk (AQAffinity's own head needs the source patch as well).
+# It matters that steps15.yaml carries a model_update block TOO: merely having
+# one costs 11% on tyk2 and 3% on mcl1 even when it changes nothing, so an arm
+# with the block compared against an arm without it would measure the block.
+
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+experiment_settings:
+  seeds: [2]
+  use_msa_server: false
+data_module_args:
+  num_workers: 0
+model_update:
+  presets:
+    - predict
+    - pae_enabled
+  custom:
+    settings:
+      memory:
+        eval:
+          use_deepspeed_evo_attention: false
